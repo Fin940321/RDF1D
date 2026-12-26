@@ -13,6 +13,10 @@ The original files of radial distribution function for 2CNT/G and 3CNT/G systems
 
 兩支程式目前均設定 `voltage = "6V"`、`framestart = 1000`，分析影格索引 1000 至最後一幀；這個設定不會自動取軌跡後半段。切換電壓或取樣區間時，需核對各程式頂部設定與對應輸入。
 
+依研究者確認，5V、6V 都曾中斷，之後擷取約 50 ns 的構型再續跑 50 ns，完成總計約 100 ns，並顯示 `Simulation completed successfully!`。分析讀取續跑段時，其局部時間需與整段模擬時間區分。現有影格索引／Iteration 1000 起的取樣策略保留；依目前輸出間隔約對應續跑後 10 ns，也就是整段模擬約 60 ns 之後，不以局部 DCD／log 終點差異判定整段模擬未完成。
+
+1–4V 各 run 仍沿用原有後半段設定；此處 6V 入口不代表其他電壓的歷史結果都改用索引 1000。
+
 輸入檔案從**執行目錄**讀取，目前為 `6V_start_drudes.pdb` 與 `6V_FV_NVT.dcd`。準備對應資料後執行，例如：
 
 ```bash
@@ -42,7 +46,7 @@ V9 原主程式路徑為 `code/rdf_2cntV9.py`。它分析 BMIM/TFSI 與 2CNT／�
 
 ```text
 RDF1D/
-├── code/rdf_2cntV9.py              # 目前主程式，內容未修改
+├── code/rdf_2cntV9.py              # 歷史 V9 入口，現在改用上方 RDF_2CNT/ 程式
 ├── expired/examples/              # 原 examples，保留歷史程式、筆記本與壓縮檔
 ├── pic/
 │   ├── illustrations/             # 示意圖
